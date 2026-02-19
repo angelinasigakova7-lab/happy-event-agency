@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Event · Агентство праздников</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #ffffff;
+            color: #2C3E50;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Легкий градиентный фон */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 107, 107, 0.03) 0%, transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(78, 205, 196, 0.03) 0%, transparent 30%),
+                radial-gradient(circle at 30% 70%, rgba(255, 230, 109, 0.03) 0%, transparent 40%);
+            z-index: -2;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Навбар */
+        .navbar {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            margin: 20px auto;
+            max-width: 1200px;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.8s ease;
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 28px;
+            color: #FF6B6B;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: #2C3E50;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FF6B6B;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: #FF6B6B;
+        }
+
+        /* Hero секция */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 80px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #2C3E50;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .highlight {
+            color: #FF6B6B;
+            font-family: 'Pacifico', cursive;
+            font-size: 90px;
+        }
+
+        .hero .subtitle {
+            font-size: 22px;
+            color: #5a6b7c;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            animation: fadeInUp 1s 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s 0.4s both;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: #FF6B6B;
+            color: white;
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #4ECDC4;
+            color: #2C3E50;
+        }
+
+        .btn-outline:hover {
+            background: #4ECDC4;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Услуги */
+        .services {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 48px;
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #5a6b7c;
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title span {
+            color: #FF6B6B;
+            font-family: 'Pacifico', cursive;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            text-align: center;
+            border: 1px solid #f0f0f0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.1);
+            border-color: #FF6B6B;
+        }
+
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            color: #2C3E50;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #5a6b7c;
+            line-height: 1.8;
+        }
+
+        /* Портфолио */
+        .portfolio {
+            padding: 80px 0;
+            background: #fafafa;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 25px;
+            aspect-ratio: 16/9;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(255, 107, 107, 0.8), rgba(78, 205, 196, 0.8));
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay h3 {
+            color: white;
+            font-size: 22px;
+            transform: translateY(20px);
+            transition: transform 0.4s;
+        }
+
+        .portfolio-item:hover .portfolio-overlay h3 {
+            transform: translateY(0);
+        }
+
+        /* Преимущества */
+        .features {
+            padding: 80px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #FF6B6B;
+            margin-bottom: 15px;
+        }
+
+        .feature-item h4 {
+            font-size: 18px;
+            color: #2C3E50;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            color: #5a6b7c;
+            font-size: 14px;
+        }
+
+        /* Процесс */
+        .process {
+            padding: 80px 0;
+            background: #fafafa;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #FF6B6B, #4ECDC4, #FFE66D);
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 200px;
+        }
+
+        .step-circle {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 2px solid #FF6B6B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            font-weight: 600;
+            color: #FF6B6B;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .step:hover .step-circle {
+            background: #FF6B6B;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .step h4 {
+            font-size: 18px;
+            color: #2C3E50;
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #5a6b7c;
+            font-size: 14px;
+        }
+
+        /* Отзывы */
+        .testimonials {
+            padding: 80px 0;
+        }
+
+        .testimonials-slider {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.1);
+            border-color: #4ECDC4;
+        }
+
+        .testimonial-rating {
+            color: #FFE66D;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text {
+            color: #2C3E50;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: #4ECDC4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .author-info h5 {
+            font-size: 16px;
+            color: #2C3E50;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #5a6b7c;
+            font-size: 12px;
+        }
+
+        /* Контакты */
+        .contact {
+            padding: 80px 0;
+            background: #fafafa;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: white;
+            border-radius: 40px;
+            padding: 60px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-info h3 {
+            font-size: 32px;
+            color: #2C3E50;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: #5a6b7c;
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .contact-text h4 {
+            font-size: 14px;
+            color: #5a6b7c;
+            margin-bottom: 5px;
+        }
+
+        .contact-text p {
+            color: #2C3E50;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 25px;
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FF6B6B;
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .submit-btn {
+            padding: 18px;
+            background: #FF6B6B;
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.2);
+        }
+
+        /* Футер */
+        .footer {
+            padding: 40px 0;
+            text-align: center;
+            color: #5a6b7c;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        /* Анимации */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 20px;
+                border-radius: 30px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 48px;
+            }
+            
+            .hero .highlight {
+                font-size: 56px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials-slider {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <!-- Навбар -->
+    <nav class="navbar">
+        <div class="logo">Happy Event</div>
+        <div class="nav-links">
+            <a href="#home" class="active">Главная</a>
+            <a href="#services">Услуги</a>
+            <a href="#portfolio">Портфолио</a>
+            <a href="#process">Процесс</a>
+            <a href="#contact">Контакты</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>
+                Создаем<br>
+                <span class="highlight">счастливые</span><br>
+                моменты
+            </h1>
+            <p class="subtitle">Организация праздников, которые запоминаются на всю жизнь</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    Заказать праздник
+                </a>
+                <a href="#portfolio" class="btn btn-outline">
+                    <i class="fas fa-images"></i>
+                    Наши работы
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Что мы <span>предлагаем</span></h2>
+                <p>Полный спектр услуг для вашего идеального праздника</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Свадьбы</h3>
+                    <p>Организация свадеб "под ключ" – от выездной регистрации до свадебного торта</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3>Дни рождения</h3>
+                    <p>Яркие праздники для детей и взрослых с любимыми героями</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Корпоративы</h3>
+                    <p>Тимбилдинги и новогодние вечеринки для вашей компании</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Детские праздники</h3>
+                    <p>Аниматоры, шоу мыльных пузырей и сладкая вата</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Концерты</h3>
+                    <p>Организация живых выступлений и фестивалей</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Фото и видео</h3>
+                    <p>Профессиональная съемка вашего мероприятия</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Портфолио -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши <span>работы</span></h2>
+                <p>Фотографии с прошедших мероприятий</p>
+            </div>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Свадьба">
+                    <div class="portfolio-overlay">
+                        <h3>Свадьба в загородном клубе</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="День рождения">
+                    <div class="portfolio-overlay">
+                        <h3>Детский праздник с аниматорами</h3>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Корпоратив">
+                    <div class="portfolio-overlay">
+                        <h3>Новогодний корпоратив</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему <span>мы</span></h2>
+                <p>Цифры, которые говорят сами за себя</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-number">500+</div>
+                    <h4>Проведенных мероприятий</h4>
+                    <p>Более 500 счастливых праздников</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">50+</div>
+                    <h4>Профессионалов</h4>
+                    <p>Лучшие ведущие и аниматоры</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">100%</div>
+                    <h4>Довольных клиентов</h4>
+                    <p>98% возвращаются снова</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">10 лет</div>
+                    <h4>На рынке</h4>
+                    <p>С 2016 года делаем праздники</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Процесс -->
+    <section id="process" class="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Как мы <span>работаем</span></h2>
+                <p>4 простых шага к вашему празднику</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-circle">1</div>
+                    <h4>Встреча</h4>
+                    <p>Обсуждаем идеи и пожелания</p>
+                </div>
+                <div class="step">
+                    <div class="step-circle">2</div>
+                    <h4>Концепция</h4>
+                    <p>Разрабатываем уникальный сценарий</p>
+                </div>
+                <div class="step">
+                    <div class="step-circle">3</div>
+                    <h4>Подготовка</h4>
+                    <p>Подбираем площадку и подрядчиков</p>
+                </div>
+                <div class="step">
+                    <div class="step-circle">4</div>
+                    <h4>Праздник</h4>
+                    <p>Наслаждаемся результатом</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Что говорят <span>клиенты</span></h2>
+                <p>Отзывы о нашей работе</p>
+            </div>
+            
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Спасибо за нашу идеальную свадьбу! Все гости до сих пор в восторге, а мы не могли и мечтать о таком прекрасном дне."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">АН</div>
+                        <div class="author-info">
+                            <h5>Анна и Алексей</h5>
+                            <p>Свадьба, сентябрь 2025</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Организовали потрясающий корпоратив на 200 человек. Все было на высшем уровне: от еды до развлекательной программы!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">МК</div>
+                        <div class="author-info">
+                            <h5>Михаил К.</h5>
+                            <p>Директор IT-компании</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Давайте создадим<br>ваш праздник!</h3>
+                    <p>Оставьте заявку, и мы свяжемся с вами в ближайшее время</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Телефон</h4>
+                                <p>+7 (988) 090-77-74</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>hello@happyevent.ru</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Офис</h4>
+                                <p>Москва, ул. Тверская, 15</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Телефон" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Расскажите о вашем празднике"></textarea>
+                    </div>
+                    <button type="button" class="submit-btn" onclick="alert('Спасибо! Мы свяжемся с вами')">
+                        Отправить заявку
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <p>© 2026 Happy Event · Создаем счастливые моменты</p>
+    </footer>
+
+    <script>
+        // Активный пункт меню при скролле
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Анимация появления при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service-card, .portfolio-item, .feature-item, .step, .testimonial-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
